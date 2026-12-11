@@ -1,0 +1,99 @@
+{
+  "info": {
+    "name": "Transactions API — Top Clients",
+    "description": "API for top clients aggregated from successful transactions. Dates are inclusive (YYYY-MM-DD).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "start", "value": "2026-12-11" },
+    { "key": "end", "value": "2026-12-11" },
+    { "key": "limit", "value": "10" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        },
+        "description": "Returns UP, the number of loaded rows and the CSV source."
+      }
+    },
+    {
+      "name": "Top clients",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/clients/top?start={{start}}&end={{end}}&limit={{limit}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "clients", "top"],
+          "query": [
+            { "key": "start", "value": "{{start}}" },
+            { "key": "end", "value": "{{end}}" },
+            { "key": "limit", "value": "{{limit}}" }
+          ]
+        },
+        "description": "Top clients sorted by total amount. Only status=Success."
+      }
+    },
+    {
+      "name": "Summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/clients/summary?start={{start}}&end={{end}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "clients", "summary"],
+          "query": [
+            { "key": "start", "value": "{{start}}" },
+            { "key": "end", "value": "{{end}}" }
+          ]
+        },
+        "description": "Global stats and wallet breakdown for the period."
+      }
+    },
+    {
+      "name": "Top clients — invalid range (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/clients/top?start=2026-01-31&end=2026-01-01&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "clients", "top"],
+          "query": [
+            { "key": "start", "value": "2026-01-31" },
+            { "key": "end", "value": "2026-01-01" },
+            { "key": "limit", "value": "10" }
+          ]
+        },
+        "description": "start > end must return HTTP 400 with an ApiError body."
+      }
+    },
+    {
+      "name": "Top clients — invalid limit (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/clients/top?start={{start}}&end={{end}}&limit=500",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "clients", "top"],
+          "query": [
+            { "key": "start", "value": "{{start}}" },
+            { "key": "end", "value": "{{end}}" },
+            { "key": "limit", "value": "500" }
+          ]
+        },
+        "description": "limit must be between 1 and 100."
+      }
+    }
+  ]
+}

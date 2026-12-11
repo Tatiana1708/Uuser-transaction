@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    container_name: transactions-backend
+    ports:
+      - "8080:8080"
+    environment:
+      # Optional: mount a newer CSV and point the app at it.
+      APP_CSV_PATH: classpath:data/transactions.csv
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: transactions-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

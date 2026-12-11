@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: transactions-api
+  jackson:
+    default-property-inclusion: non_null
+
+app:
+  csv:
+    # classpath:data/transactions.csv is packaged in the jar.
+    # You can also use an absolute file path on the server:
+    #   app.csv.path=/var/lib/transactions/transactions.csv
+    path: classpath:data/transactions.csv
+
+logging:
+  level:
+    com.example.transactions: INFO
